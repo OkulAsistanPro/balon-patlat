@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Balon Patlat</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud" aria-label="Oyun bilgileri">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h1>Balon Patlat</h1>
+            <p>Level atla, hızlan, seri patlat.</p>
+          </div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div>
+            <span>Skor</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>Level</span>
+            <strong id="level">1</strong>
+          </div>
+          <div>
+            <span>Can</span>
+            <strong id="lives">5</strong>
+          </div>
+          <div>
+            <span>Hedef</span>
+            <strong id="target">12</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-wrap" aria-label="Balon patlatma oyunu">
+        <canvas id="game" width="960" height="620"></canvas>
+
+        <div class="overlay show" id="startPanel">
+          <div class="panel">
+            <h2>Hazir misin?</h2>
+            <p>Balonlari patlat, alt cizgiyi gecirenleri kacirma. Altin balon ekstra puan, saat balonu kisa sure yavaslatir.</p>
+            <button id="startButton" type="button">Baslat</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="pausePanel">
+          <div class="panel">
+            <h2>Duraklatildi</h2>
+            <p>Devam etmek icin tusu kullan.</p>
+            <button id="resumeButton" type="button">Devam</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">Level 1</div>
+      </section>
+
+      <section class="controls" aria-label="Oyun kontrolleri">
+        <button id="pauseButton" type="button" title="Duraklat veya devam et">Duraklat</button>
+        <button id="restartButton" type="button" title="Oyunu yeniden baslat">Yeniden</button>
+        <label class="toggle" title="Ses efektlerini ac veya kapat">
+          <input id="soundToggle" type="checkbox" checked>
+          <span>Ses</span>
+        </label>
+        <div class="meter" aria-label="Level ilerlemesi">
+          <span id="progressLabel">0 / 12</span>
+          <div><i id="progressBar"></i></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

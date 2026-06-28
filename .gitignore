@@ -1,0 +1,6 @@
+.codex/
+.codex-remote-attachments/
+.codex-ssh/
+.agents/
+node_modules/
+*.log
